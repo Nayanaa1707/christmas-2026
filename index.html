@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Merry Christmas ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+      --burgundy: #8B0000;
+      --deep-red: #C41E3A;
+      --gold: #D4AF37;
+      --champagne: #F7E7CE;
+      --forest: #0B3D2E;
+      --emerald: #046307;
+      --snow: #F8F1E9;
+      --night: #0F1C2E;
+      --card: rgba(15, 28, 46, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0F1C2E 0%, #1a0a12 45%, #0B3D2E 100%);
+      color: var(--snow);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+      user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* LOGIN */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .login-card {
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      padding: 36px 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .login-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 6vw, 2.4rem);
+      background: linear-gradient(90deg, var(--gold), #fff, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .login-card .subtitle {
+      color: var(--champagne);
+      opacity: 0.85;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255,255,255,0.07);
+      color: white;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--deep-red), var(--burgundy));
+      color: white;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(196, 30, 58, 0.35);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #1a0a12;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline:active {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    /* MAIN APP */
+    #app {
+      display: none;
+      min-height: 100vh;
+      padding: 20px 16px 50px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      max-width: 1100px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
+      background: linear-gradient(90deg, var(--gold), #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-badge {
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .games-section {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .message-box {
+      background: linear-gradient(135deg, rgba(196,30,58,0.15), rgba(11,61,46,0.2));
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .message-box::before {
+      content: "🎄";
+      position: absolute;
+      font-size: 3.5rem;
+      opacity: 0.07;
+      right: 12px;
+      bottom: -8px;
+    }
+
+    #editor-panel { display: none; }
+
+    .editor-form textarea {
+      width: 100%;
+      min-height: 85px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,0.3);
+      background: rgba(255,255,255,0.05);
+      color: white;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .editor-form label {
+      margin-top: 10px;
+      display: block;
+    }
+
+    .games-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.4);
+      background: transparent;
+      color: var(--champagne);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      min-height: 44px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--deep-red), var(--burgundy));
+      border-color: transparent;
+      color: white;
+    }
+
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto 18px;
+    }
+    .cell {
+      aspect-ratio: 1;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(212,175,55,0.3);
+      border-radius: 12px;
+      font-size: clamp(1.8rem, 8vw, 2.4rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .cell:active:not(.taken) {
+      background: rgba(212,175,55,0.15);
+    }
+    .cell.taken { cursor: default; }
+
+    .status {
+      text-align: center;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      min-height: 28px;
+      color: var(--champagne);
+    }
+
+    .rps-choices {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .rps-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      border: 2px solid rgba(212,175,55,0.4);
+      background: rgba(255,255,255,0.05);
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .rps-btn:active {
+      transform: scale(0.94);
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.15);
+    }
+
+    .rps-result {
+      text-align: center;
+      font-size: 1.15rem;
+      margin: 16px 0;
+      min-height: 52px;
+      line-height: 1.4;
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .score-board span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .rps-rules {
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 8px;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      top: -10px;
+      z-index: 999;
+      animation: confetti-fall 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .login-card { padding: 28px 18px; }
+      .rps-btn { width: 76px; height: 76px; font-size: 2.2rem; }
+      .card { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>Merry Christmas</h1>
+      <p class="subtitle">A private festive space for three special people</p>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" autocomplete="username" enterkeyhint="next">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" enterkeyhint="go">
+      </div>
+
+      <button class="btn btn-primary" onclick="login()">Enter the Magic</button>
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app">
+    <div class="header">
+      <h1 id="greeting-title">Happy Christmas!</h1>
+      <div class="header-right">
+        <div class="user-badge" id="user-badge"></div>
+        <button class="btn btn-outline" style="padding: 8px 16px; min-height: 40px; font-size: 0.9rem;" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Personalized Message -->
+      <div class="card">
+        <h2>💌 Your Special Message</h2>
+        <div class="message-box" id="personal-message">
+          Loading your festive wish...
+        </div>
+      </div>
+
+      <!-- Editor Panel -->
+      <div class="card" id="editor-panel">
+        <h2>✏️ Customize Messages</h2>
+        <p style="color:rgba(255,255,255,0.7); margin-bottom:14px; font-size:0.92rem;">
+          Write a unique Christmas message for each person. They will only see their own message.
+        </p>
+        <div class="editor-form">
+          <label>Message for Prathunaa</label>
+          <textarea id="msg-prathunaa" placeholder="Write something warm for Prathunaa..."></textarea>
+
+          <label>Message for Shanthanaa</label>
+          <textarea id="msg-shanthanaa" placeholder="Write something special for Shanthanaa..."></textarea>
+
+          <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="saveMessages()">
+            Save Messages ✨
+          </button>
+          <div id="save-status" style="text-align:center; margin-top:10px; font-size:0.9rem; color:var(--gold);"></div>
+        </div>
+      </div>
+
+      <!-- Games -->
+      <div class="card games-section">
+        <h2>🎮 Christmas Games</h2>
+        <p style="color:rgba(255,255,255,0.7); margin-bottom:18px; font-size:0.95rem;">
+          Play against the computer and enjoy the festive spirit!
+        </p>
+
+        <div class="games-tabs">
+          <button class="tab-btn active" onclick="switchGame('ttt')">🎄 Tic-Tac-Toe</button>
+          <button class="tab-btn" onclick="switchGame('rps')">🎅 Santa RPS</button>
+        </div>
+
+        <!-- Tic-Tac-Toe -->
+        <div id="game-ttt" class="game-panel active">
+          <div class="status" id="ttt-status">Your turn (🎄)</div>
+          <div class="board" id="board"></div>
+          <div style="text-align:center;">
+            <button class="btn btn-outline" onclick="resetTTT()">New Game</button>
+          </div>
+        </div>
+
+        <!-- Rock Paper Scissors -->
+        <div id="game-rps" class="game-panel">
+          <div class="score-board">
+            <div>You: <span id="rps-you">0</span></div>
+            <div>Computer: <span id="rps-comp">0</span></div>
+          </div>
+          <div class="rps-result" id="rps-result">Choose your move!</div>
+          <div class="rps-choices">
+            <button class="rps-btn" onclick="playRPS('santa')" title="Santa">🎅</button>
+            <button class="rps-btn" onclick="playRPS('reindeer')" title="Reindeer">🦌</button>
+            <button class="rps-btn" onclick="playRPS('elf')" title="Elf">🧝</button>
+          </div>
+          <p class="rps-rules">
+            Santa beats Elf • Elf beats Reindeer • Reindeer beats Santa
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== USERS & AUTH ==========
+    const USERS = {
+      santa:      { password: "hohoho", role: "editor", display: "Santa (Editor)" },
+      prathunaa:  { password: "jingle", role: "viewer", display: "Prathunaa" },
+      shanthanaa: { password: "bells",  role: "viewer", display: "Shanthanaa" }
+    };
+
+    let currentUser = null;
+
+    const DEFAULT_MESSAGES = {
+      prathunaa:  "Dear Prathunaa, may your days be filled with laughter, warmth, and the soft glow of Christmas lights. You are deeply loved. ❤️",
+      shanthanaa: "Dear Shanthanaa, wishing you a Christmas full of adventure, good food, and the kind of magic that only this season brings. 🎄"
+    };
+
+    function getMessages() {
+      const stored = localStorage.getItem("xmas_messages");
+      return stored ? JSON.parse(stored) : { ...DEFAULT_MESSAGES };
+    }
+
+    function saveMessages() {
+      const msgs = {
+        prathunaa:  document.getElementById("msg-prathunaa").value.trim() || DEFAULT_MESSAGES.prathunaa,
+        shanthanaa: document.getElementById("msg-shanthanaa").value.trim() || DEFAULT_MESSAGES.shanthanaa
+      };
+      localStorage.setItem("xmas_messages", JSON.stringify(msgs));
+      document.getElementById("save-status").textContent = "Messages saved successfully! ✨";
+      setTimeout(() => document.getElementById("save-status").textContent = "", 3000);
+    }
+
+    function login() {
+      const user = document.getElementById("username").value.trim().toLowerCase();
+      const pass = document.getElementById("password").value;
+      const err  = document.getElementById("error-msg");
+
+      if (!USERS[user] || USERS[user].password !== pass) {
+        err.textContent = "Incorrect username or password.";
+        return;
+      }
+
+      currentUser = user;
+      sessionStorage.setItem("xmas_user", user);
+      err.textContent = "";
+      showApp();
+    }
+
+    function logout() {
+      sessionStorage.removeItem("xmas_user");
+      currentUser = null;
+      document.getElementById("app").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+
+    function showApp() {
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app").style.display = "block";
+
+      const info = USERS[currentUser];
+      document.getElementById("user-badge").textContent = info.display;
+      document.getElementById("greeting-title").textContent =
+        currentUser === "santa" ? "Welcome, Santa!" : `Happy Christmas, ${info.display}!`;
+
+      const msgs = getMessages();
+      if (currentUser === "santa") {
+        document.getElementById("personal-message").innerHTML =
+          "You are the editor. Use the panel below to write personal messages for Prathunaa and Shanthanaa. They will only see their own message.";
+        document.getElementById("editor-panel").style.display = "block";
+        document.getElementById("msg-prathunaa").value  = msgs.prathunaa;
+        document.getElementById("msg-shanthanaa").value = msgs.shanthanaa;
+      } else {
+        document.getElementById("editor-panel").style.display = "none";
+        document.getElementById("personal-message").textContent = msgs[currentUser] || "Merry Christmas!";
+      }
+
+      initTTT();
+      resetRPS();
+    }
+
+    // Auto-login
+    window.addEventListener("DOMContentLoaded", () => {
+      createSnowflakes();
+      const saved = sessionStorage.getItem("xmas_user");
+      if (saved && USERS[saved]) {
+        currentUser = saved;
+        showApp();
+      }
+    });
+
+    // ========== SNOW ==========
+    function createSnowflakes() {
+      const isMobile = window.innerWidth < 600;
+      const count = isMobile ? 22 : 38;
+      const symbols = ["❄", "❅", "❆", "•"];
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.animationDuration = (Math.random() * 9 + 7) + "s";
+        flake.style.animationDelay = (Math.random() * 6) + "s";
+        flake.style.fontSize = (Math.random() * 11 + 7) + "px";
+        flake.style.opacity = Math.random() * 0.55 + 0.25;
+        document.body.appendChild(flake);
+      }
+    }
+
+    // ========== TIC-TAC-TOE ==========
+    let board = Array(9).fill(null);
+    let tttActive = true;
+    const PLAYER = "🎄";
+    const COMP   = "🎁";
+
+    function initTTT() {
+      const boardEl = document.getElementById("board");
+      boardEl.innerHTML = "";
+      board = Array(9).fill(null);
+      tttActive = true;
+      document.getElementById("ttt-status").textContent = "Your turn (🎄)";
+
+      for (let i = 0; i < 9; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.dataset.index = i;
+        cell.addEventListener("click", () => playerMove(i));
+        boardEl.appendChild(cell);
+      }
+    }
+
+    function playerMove(idx) {
+      if (!tttActive || board[idx]) return;
+      board[idx] = PLAYER;
+      renderBoard();
+      if (checkWinner(PLAYER)) {
+        document.getElementById("ttt-status").textContent = "You win! 🎉 Merry Christmas!";
+        tttActive = false;
+        launchConfetti();
+        return;
+      }
+      if (board.every(c => c)) {
+        document.getElementById("ttt-status").textContent = "It's a draw! 🤝";
+        tttActive = false;
+        return;
+      }
+      document.getElementById("ttt-status").textContent = "Computer is thinking...";
+      setTimeout(computerMove, 500);
+    }
+
+    function computerMove() {
+      if (!tttActive) return;
+      let move = findBestMove(COMP) ?? findBestMove(PLAYER) ?? randomEmpty();
+      if (move === null) return;
+      board[move] = COMP;
+      renderBoard();
+      if (checkWinner(COMP)) {
+        document.getElementById("ttt-status").textContent = "Computer wins! 🎁";
+        tttActive = false;
+        return;
+      }
+      if (board.every(c => c)) {
+        document.getElementById("ttt-status").textContent = "It's a draw! 🤝";
+        tttActive = false;
+        return;
+      }
+      document.getElementById("ttt-status").textContent = "Your turn (🎄)";
+    }
+
+    function findBestMove(symbol) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (let [a,b,c] of wins) {
+        const line = [board[a], board[b], board[c]];
+        if (line.filter(x => x === symbol).length === 2 && line.includes(null)) {
+          return [a,b,c][line.indexOf(null)];
+        }
+      }
+      return null;
+    }
+
+    function randomEmpty() {
+      const empty = board.map((v,i) => v === null ? i : null).filter(v => v !== null);
+      return empty.length ? empty[Math.floor(Math.random() * empty.length)] : null;
+    }
+
+    function checkWinner(symbol) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      return wins.some(([a,b,c]) => board[a] === symbol && board[b] === symbol && board[c] === symbol);
+    }
+
+    function renderBoard() {
+      document.querySelectorAll(".cell").forEach((cell, i) => {
+        cell.textContent = board[i] || "";
+        cell.classList.toggle("taken", !!board[i]);
+      });
+    }
+
+    function resetTTT() { initTTT(); }
+
+    // ========== RPS ==========
+    const RPS = {
+      santa:    { emoji: "🎅", beats: "elf" },
+      reindeer: { emoji: "🦌", beats: "santa" },
+      elf:      { emoji: "🧝", beats: "reindeer" }
+    };
+
+    let rpsYou = 0, rpsComp = 0;
+
+    function playRPS(choice) {
+      const choices = Object.keys(RPS);
+      const compChoice = choices[Math.floor(Math.random() * 3)];
+      const resultEl = document.getElementById("rps-result");
+
+      let outcome;
+      if (choice === compChoice) {
+        outcome = "It's a tie!";
+      } else if (RPS[choice].beats === compChoice) {
+        outcome = "You win! 🎉";
+        rpsYou++;
+        launchConfetti();
+      } else {
+        outcome = "Computer wins!";
+        rpsComp++;
+      }
+
+      resultEl.innerHTML = `
+        You ${RPS[choice].emoji} &nbsp;•&nbsp; Computer ${RPS[compChoice].emoji}<br>
+        <strong>${outcome}</strong>
+      `;
+      document.getElementById("rps-you").textContent = rpsYou;
+      document.getElementById("rps-comp").textContent = rpsComp;
+    }
+
+    function resetRPS() {
+      rpsYou = 0; rpsComp = 0;
+      document.getElementById("rps-you").textContent = "0";
+      document.getElementById("rps-comp").textContent = "0";
+      document.getElementById("rps-result").textContent = "Choose your move!";
+    }
+
+    // ========== HELPERS ==========
+    function switchGame(name) {
+      document.querySelectorAll(".game-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("game-" + name).classList.add("active");
+      event.currentTarget.classList.add("active");
+    }
+
+    function launchConfetti() {
+      const colors = ["#D4AF37", "#C41E3A", "#046307", "#fff", "#F7E7CE"];
+      const count = window.innerWidth < 600 ? 25 : 40;
+      for (let i = 0; i < count; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        conf.style.width = conf.style.height = (Math.random() * 7 + 5) + "px";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3500);
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && document.getElementById("login-screen").style.display !== "none") {
+        login();
+      }
+    });
+  </script>
+</body>
+</html>
